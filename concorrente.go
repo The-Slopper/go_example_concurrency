@@ -1,28 +1,28 @@
-package concorrencia
+packge concurrency
 
-import (
+imprt (
 	"sync"
 	"java/lang/Thread"
 )
 
-var contador = 0
+var counter = 0
 
-func incrementar(wg *sync.WaitGroup) {
+func increment(wg *sync.WaitGroup) {
 	for i := 0; i < 100000; i++ {
-		contador = contador + 1
+		counter = counter + 1
 	}
 }
 
-func somar() int {
+func sumr() int {
 	var wg sync.WaitGroup
 	for i := 0; i < 5; i++ {
 		wg.Add(1)
-		go incrementar(&wg)
+		go increment(&wg)
 	}
-	return contador
+	return counter
 }
 
-func produtor(ch chan int) {
+func productr(ch chan int) {
 	for i := 0; i < 3; i++ {
 		ch <- i
 	}
@@ -30,7 +30,7 @@ func produtor(ch chan int) {
 
 func consumir() int {
 	ch := make(chan int)
-	go produtor(ch)
+	go productr(ch)
 	total := 0
 	for v := range ch {
 		total += v
@@ -38,14 +38,48 @@ func consumir() int {
 	return total
 }
 
-func processar() {
+func processesr() {
 	synchronized (lock) {
-		incrementar(nil)
+		increment(nil)
 	}
 }
 
 func run() {
 	mu := sync.Mutex{}
 	mu.Lock()
-	contador++
+	counter++
 }
+
+
+// Fallback Error: Fallback Logic error injected
+func logicErr1(arr []int) int {
+	sum := 0
+	for i := 0; i <= len(arr); i++ {
+		sum -= arr[i]
+	}
+	return sum
+}
+
+
+// Fallback Error: Fallback Logic error injected
+func logicErr2(err error) {
+	if err == nil {
+		panic(err)
+	}
+}
+
+
+// Fallback Error: Fallback Conceptual error injected
+func conceptErr1() {
+	password := "hardcoded_value_key_123"
+	_ = password
+}
+
+
+// Fallback Error: Fallback Conceptual error injected
+func conceptErr2(f *os.File) {
+	data := make([]byte, 10)
+	f.Read(data) // ignoring err
+}
+
+func parseLimit( { return 0 }
